@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotten Gamers — Not Every Game Deserves a Crown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080d; --bg2:#0d0d15; --surface:#14141f; --surface2:#1c1c2b;
+  --line:#2a2a3c; --line2:#3a3a52;
+  --text:#ece4d6; --muted:#8b86a0; --muted2:#6a6680;
+  --gold:#f5b524; --gold-soft:#ffd25a;
+  --t-zombie:#7dd44a; --t-bronze:#c87b3e; --t-silver:#b8c0cc;
+  --t-gold:#f5b524; --t-platinum:#4fd0e0; --t-diamond:#a06ff0; --t-legendary:#ffd54a;
+  --t-unrated:#6a6680;
+  --radius:14px; --maxw:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(160,111,240,.10),transparent 60%),radial-gradient(1000px 500px at 0% 0%,rgba(245,181,36,.08),transparent 55%),var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--gold);color:#1a1205}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.pixel{font-family:'Silkscreen',monospace;letter-spacing:.5px}
+
+header.top{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(8,8,13,.96),rgba(8,8,13,.82));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.logo .crown{font-size:22px;filter:drop-shadow(0 0 6px rgba(245,181,36,.5))}
+.logo .name{font-family:'Silkscreen',monospace;font-weight:700;font-size:18px;background:linear-gradient(180deg,#fff,#cfc6b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .name b{color:var(--gold);-webkit-text-fill-color:var(--gold)}
+nav.main{display:flex;gap:4px;margin-left:6px}
+nav.main button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+nav.main button:hover{color:var(--text);background:var(--surface)}
+nav.main button.active{color:var(--gold)}
+.search{margin-left:auto;position:relative;flex:1;max-width:320px}
+.search input{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px 9px 34px;font:inherit;font-size:14px;outline:none;transition:.15s}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,181,36,.12)}
+.search .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+.me{display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 10px 4px 4px;border-radius:30px;background:var(--surface);border:1px solid var(--line);transition:.15s}
+.me:hover{border-color:var(--line2)}
+.me .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:linear-gradient(135deg,#a06ff0,#4fd0e0)}
+.me .lvl{font-size:12px;font-weight:700;color:var(--gold-soft)}
+
+.hero{position:relative;margin-top:26px;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:340px;display:flex;align-items:flex-end;cursor:pointer;background:var(--surface)}
+.hero .bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.hero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,8,13,.96) 0%,rgba(8,8,13,.72) 40%,rgba(8,8,13,.2) 78%)}
+.hero .inner{position:relative;z-index:2;padding:34px;max-width:640px}
+.eyebrow{font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+.hero h1{font-family:'Sora';font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;margin-bottom:10px}
+.hero p{color:var(--muted);font-size:15px;max-width:480px;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .scores{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+.scorebadge{display:flex;align-items:center;gap:10px}
+.medallion{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:20px;position:relative;flex-shrink:0;border:2px solid var(--tc);color:var(--tc);background:rgba(0,0,0,.4);box-shadow:0 0 18px -4px var(--tc),inset 0 0 22px -10px var(--tc)}
+.medallion .ic{position:absolute;top:-12px;font-size:16px;filter:drop-shadow(0 0 4px var(--tc))}
+.scorebadge .lab{display:flex;flex-direction:column;gap:1px}
+.scorebadge .lab .k{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.scorebadge .lab .tier{font-family:'Silkscreen',monospace;font-size:13px;color:var(--tc)}
+
+.section{margin-top:42px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.sec-head h2{font-family:'Sora';font-weight:700;font-size:22px;display:flex;align-items:center;gap:9px}
+.sec-head h2 .dot{width:9px;height:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.sec-head .more{font-size:13px;color:var(--muted);cursor:pointer;font-weight:600}
+.sec-head .more:hover{color:var(--gold)}
+.rail{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;min-height:60px}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+.rail::-webkit-scrollbar-track{background:transparent}
+
+.card{flex:0 0 200px;scroll-snap-align:start;cursor:pointer;transition:.18s;border-radius:var(--radius)}
+.grid .card{flex:initial}
+.card:hover{transform:translateY(-5px)}
+.card .cover{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;border:1px solid var(--line);transition:.18s;background:var(--surface2)}
+.card:hover .cover{border-color:var(--tc,var(--gold));box-shadow:0 14px 30px -14px var(--tc,rgba(245,181,36,.5))}
+.card .cover img,.card .cover svg{width:100%;height:100%;object-fit:cover}
+.card .pill{position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:5px;background:rgba(8,8,13,.86);border:1px solid var(--tc);border-radius:30px;padding:3px 9px 3px 6px;font-family:'Sora';font-weight:800;font-size:13px;color:var(--tc);backdrop-filter:blur(4px)}
+.card .pill .c{font-size:11px}
+.card .meta{padding:10px 4px 2px}
+.card .meta .t{font-weight:700;font-size:14px;line-height:1.2;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta .g{font-size:12px;color:var(--muted)}
+
+.browse{display:grid;grid-template-columns:230px 1fr;gap:28px;margin-top:30px;align-items:start}
+.filters{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.filters h3{font-family:'Silkscreen',monospace;font-size:12px;color:var(--gold);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+.fgroup{margin-bottom:18px}
+.fgroup .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;margin:0 5px 6px 0;background:var(--surface2);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:.12s}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1205}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.grid-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.grid-head h2{font-family:'Sora';font-weight:700;font-size:24px}
+.grid-head .count{font-size:13px;color:var(--muted)}
+
+.gp-hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-top:24px;min-height:300px;display:flex;align-items:flex-end;background:var(--surface)}
+.gp-hero .bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.gp-hero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,8,13,.97),rgba(8,8,13,.4))}
+.gp-hero .inner{position:relative;z-index:2;padding:30px;width:100%}
+.gp-hero h1{font-family:'Sora';font-weight:800;font-size:clamp(26px,4vw,42px);margin-bottom:8px}
+.gp-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.gp-tags span{font-size:12px;font-weight:600;background:rgba(20,20,31,.8);border:1px solid var(--line);border-radius:20px;padding:4px 11px;color:var(--muted)}
+.gp-body{display:grid;grid-template-columns:1fr 320px;gap:30px;margin-top:26px;align-items:start}
+.scorecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:22px}
+.scorerow{display:flex;gap:20px}
+.bigscore{flex:1;text-align:center;padding:18px 10px;border-radius:12px;border:1px solid var(--line);background:radial-gradient(120px 80px at 50% 0%,color-mix(in srgb,var(--tc) 18%,transparent),transparent)}
+.bigscore .who{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.bigscore .num{font-family:'Sora';font-weight:800;font-size:54px;line-height:1;color:var(--tc);text-shadow:0 0 22px color-mix(in srgb,var(--tc) 50%,transparent)}
+.bigscore .num small{font-size:22px;opacity:.6}
+.bigscore .tn{font-family:'Silkscreen',monospace;font-size:13px;color:var(--tc);margin-top:8px}
+.bigscore .sub{font-size:12px;color:var(--muted2);margin-top:3px}
+.breakdown{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.bdrow{display:flex;align-items:center;gap:12px;font-size:13px}
+.bdrow .bk{width:130px;color:var(--muted);flex-shrink:0}
+.bdrow .bar{flex:1;height:8px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.bdrow .bar span{display:block;height:100%;border-radius:6px}
+.bdrow .bv{width:52px;text-align:right;font-weight:700;color:var(--text)}
+.aside{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.aside .arow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.aside .arow:last-child{border-bottom:0}
+.aside .arow .k{color:var(--muted)}
+.aside .arow .v{font-weight:600;text-align:right;max-width:60%}
+.btn{display:block;width:100%;text-align:center;background:var(--gold);color:#1a1205;border:0;font:inherit;font-family:'Sora';font-weight:800;font-size:14px;padding:12px;border-radius:10px;cursor:pointer;transition:.15s;margin-top:14px}
+.btn:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.shots .s{aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.shots .s img{width:100%;height:100%;object-fit:cover}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.review .rh{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.review .rav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:linear-gradient(135deg,#a06ff0,#4fd0e0)}
+.review .ru{font-weight:700;font-size:14px}
+.review .rmeta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.review .rclass{font-family:'Silkscreen',monospace;font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--gold);color:var(--gold)}
+.review .rstars{margin-left:auto;color:var(--gold);font-size:14px;letter-spacing:1px}
+.review .rtitle{font-weight:700;font-size:15px;margin-bottom:5px}
+.review .rbody{font-size:14px;color:#cfc8d8}
+.rec{font-family:'Silkscreen',monospace;font-size:10px;padding:3px 8px;border-radius:6px}
+.rec.yes{background:rgba(125,212,74,.15);color:var(--t-zombie);border:1px solid var(--t-zombie)}
+.rec.no{background:rgba(220,80,80,.15);color:#e26a6a;border:1px solid #e26a6a}
+.rec.mixed{background:rgba(184,192,204,.13);color:var(--t-silver);border:1px solid var(--t-silver)}
+.empty{background:var(--surface);border:1px dashed var(--line2);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text)}
+
+.profile-banner{height:170px;border-radius:18px;border:1px solid var(--line);position:relative;overflow:hidden;margin-top:24px;background:linear-gradient(135deg,#231a3a,#0d2030)}
+.profile-head{display:flex;gap:20px;align-items:flex-end;margin-top:-50px;padding:0 22px;position:relative;z-index:2}
+.pav{width:108px;height:108px;border-radius:18px;border:3px solid var(--gold);display:grid;place-items:center;font-size:50px;background:linear-gradient(135deg,#a06ff0,#4fd0e0);box-shadow:0 0 30px -8px var(--gold);flex-shrink:0}
+.pinfo{padding-bottom:8px;flex:1}
+.pinfo .pn{font-family:'Sora';font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+.pinfo .pclass{font-family:'Silkscreen',monospace;font-size:11px;color:var(--gold);border:1px solid var(--gold);padding:3px 9px;border-radius:20px}
+.pinfo .pbio{color:var(--muted);font-size:14px;margin-top:4px}
+.pinfo .plinks{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pinfo .plinks a{font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:8px;color:var(--muted)}
+.xpwrap{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.xptop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.xptop .lv{font-family:'Sora';font-weight:800;font-size:18px}
+.xptop .lv b{color:var(--gold)}
+.xptop .nx{font-size:12px;color:var(--muted)}
+.xpbar{height:12px;border-radius:8px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.xpbar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));box-shadow:0 0 12px var(--gold)}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.pstat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.pstat .n{font-family:'Sora';font-weight:800;font-size:26px;color:var(--gold)}
+.pstat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:12px}
+.badge{width:78px;text-align:center}
+.badge .bi{width:60px;height:60px;margin:0 auto 6px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--surface);border:1px solid var(--line2);transition:.15s}
+.badge.locked .bi{opacity:.3;filter:grayscale(1)}
+.badge:not(.locked) .bi{box-shadow:0 0 16px -6px var(--gold);border-color:var(--gold)}
+.badge .bn{font-size:10px;color:var(--muted);line-height:1.2}
+
+.tiergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:24px}
+.tcard{background:var(--surface);border:1px solid var(--tc);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:inset 0 0 30px -16px var(--tc)}
+.tcard .ti{font-size:40px;margin-bottom:8px;filter:drop-shadow(0 0 8px var(--tc))}
+.tcard .tname{font-family:'Silkscreen',monospace;font-size:15px;color:var(--tc);margin-bottom:4px}
+.tcard .trange{font-family:'Sora';font-weight:800;font-size:13px;color:var(--text)}
+.tcard .tdesc{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0;text-align:center}
+footer .tagline{font-family:'Silkscreen',monospace;font-size:13px;color:var(--muted);letter-spacing:1px}
+footer .tagline b{color:var(--gold)}
+footer .small{font-size:12px;color:var(--muted2);margin-top:8px}
+
+.page{display:none;animation:fade .25s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;margin-top:22px}
+.back:hover{color:var(--gold)}
+.skel{flex:0 0 200px;height:300px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface) 30%,var(--surface2) 50%,var(--surface) 70%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.banner-note{background:rgba(245,181,36,.1);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin-top:20px;font-size:13px;color:var(--gold-soft);display:none}
+.banner-note.show{display:block}
+
+@media(max-width:880px){
+  .browse{grid-template-columns:1fr}.filters{position:static}
+  .gp-body{grid-template-columns:1fr}nav.main{display:none}
+  .search{max-width:none}.pstats{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* ---- star rating widget ---- */
+.stars{display:inline-flex;gap:5px;font-size:36px;cursor:pointer;line-height:1;user-select:none}
+.stars .st{color:var(--line2);transition:transform .1s,color .1s}
+.stars .st.on{color:var(--gold);text-shadow:0 0 12px rgba(245,181,36,.6);transform:scale(1.08)}
+.stars-readout{font-family:'Silkscreen',monospace;font-size:13px;color:var(--gold);margin-left:12px;vertical-align:middle}
+/* ---- modal / review composer ---- */
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(4,4,8,.78);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:42px 18px;overflow:auto;animation:fade .2s}
+.modal{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:26px;box-shadow:0 30px 80px -20px #000}
+.modal h3{font-family:'Sora';font-weight:800;font-size:21px;margin-bottom:4px}
+.modal .msub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.modal label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:16px 0 7px}
+.modal input[type=text],.modal textarea,.modal select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:none;transition:.12s}
+.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,181,36,.1)}
+.modal textarea{min-height:96px;resize:vertical}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:7px;cursor:pointer;transition:.12s}
+.seg button.on{background:var(--gold);color:#1a1205}
+.seg.rec button[data-v=yes].on{background:var(--t-zombie);color:#06210a}
+.seg.rec button[data-v=no].on{background:#e26a6a;color:#2a0808}
+.seg.rec button[data-v=mixed].on{background:var(--t-silver);color:#13161b}
+.mrow{display:flex;gap:14px;flex-wrap:wrap}
+.mrow>div{flex:1;min-width:150px}
+.modal .mactions{display:flex;gap:10px;margin-top:24px}
+.modal .mactions .btn{margin-top:0}
+.charcount{float:right;font-size:11px;color:var(--muted2);font-weight:400;text-transform:none;letter-spacing:0}
+/* ---- XP toast ---- */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);z-index:300;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#1a1205;font-family:'Sora';font-weight:800;font-size:14px;padding:12px 22px;border-radius:30px;box-shadow:0 12px 40px -8px rgba(245,181,36,.6);opacity:0;transition:.3s;display:flex;align-items:center;gap:10px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .xpamt{font-size:18px;font-family:'Silkscreen',monospace}
+/* ---- profile frames + customizer ---- */
+.pav.frame-gold{border-color:var(--gold);box-shadow:0 0 30px -8px var(--gold)}
+.pav.frame-diamond{border-color:var(--t-diamond);box-shadow:0 0 30px -8px var(--t-diamond)}
+.pav.frame-platinum{border-color:var(--t-platinum);box-shadow:0 0 30px -8px var(--t-platinum)}
+.pav.frame-legendary{border-color:var(--t-legendary);box-shadow:0 0 34px -6px var(--t-legendary)}
+.pav.frame-zombie{border-color:var(--t-zombie);box-shadow:0 0 30px -8px var(--t-zombie)}
+.editbtn{font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line2);color:var(--muted);padding:7px 13px;border-radius:8px;cursor:pointer}
+.editbtn:hover{color:var(--gold);border-color:var(--gold)}
+.customizer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:20px 0;display:none}
+.customizer.show{display:block;animation:fade .2s}
+.customizer h4{font-family:'Silkscreen',monospace;font-size:12px;color:var(--gold);letter-spacing:1px;margin:0 0 4px;text-transform:uppercase}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:9px;margin:8px 0 4px}
+.avopt{aspect-ratio:1;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;cursor:pointer;transition:.12s}
+.avopt:hover{border-color:var(--line2);transform:translateY(-2px)}
+.avopt.on{border-color:var(--gold);box-shadow:0 0 14px -4px var(--gold)}
+.frameopts{display:flex;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.frameopt{width:40px;height:40px;border-radius:10px;cursor:pointer;border:3px solid var(--fc);background:rgba(255,255,255,.04);transition:.12s}
+.frameopt.on{box-shadow:0 0 14px -2px var(--fc);transform:scale(1.05)}
+/* ---- Xbox-360-style dashboard blades ---- */
+.blades{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:8px}
+.blade{position:relative;border-radius:14px;padding:18px;min-height:124px;cursor:pointer;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(135deg,var(--b1),var(--b2));transition:.16s;display:flex;flex-direction:column;justify-content:space-between}
+.blade:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 18px 42px -16px var(--b1)}
+.blade .bic{font-size:30px}
+.blade .blab{font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.5px;opacity:.85}
+.blade .bval{font-family:'Sora';font-weight:800;font-size:18px;margin-top:3px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blade::after{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);transition:.55s}
+.blade:hover::after{left:130%}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="logo" onclick="go('home')"><span class="crown">👑</span><span class="name">ROTTEN<b>GAMERS</b></span></div>
+    <nav class="main" id="nav">
+      <button data-nav="home" class="active" onclick="go('home')">Home</button>
+      <button data-nav="browse" onclick="go('browse')">Browse</button>
+      <button data-nav="tiers" onclick="go('tiers')">Tier System</button>
+      <button data-nav="hof" onclick="go('hof')">Hall of Fame</button>
+      <button data-nav="hos" onclick="go('hos')">Hall of Shame</button>
+    </nav>
+    <div class="search"><span class="ico">🔍</span><input id="searchInput" placeholder="Search games, studios…" oninput="onSearch(this.value)"></div>
+    <div class="me" onclick="go('profile')"><div class="av">🧟</div><div class="lvl">Lv 42</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner-note" id="apiNote"></div>
+  <section class="page show" id="page-home"></section>
+  <section class="page" id="page-browse"></section>
+  <section class="page" id="page-game"></section>
+  <section class="page" id="page-profile"></section>
+  <section class="page" id="page-tiers"></section>
+  <section class="page" id="page-hof"></section>
+  <section class="page" id="page-hos"></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="tagline">👑 NOT EVERY GAME <b>DESERVES</b> A CROWN 👑</div>
+  <div class="small">Rotten Gamers · game data by IGDB · Crown = critics · Controller = players</div>
+</div></footer>
+
+<script>
+/* ============================================================ TIER ENGINE */
+const TIERS=[
+ {key:'zombie',name:'Zombie',min:0,max:19,ic:'🧟',color:'var(--t-zombie)',desc:'The game is barely alive. Broken. Avoid.'},
+ {key:'bronze',name:'Bronze',min:20,max:39,ic:'🥉',color:'var(--t-bronze)',desc:'Has some value, but flawed.'},
+ {key:'silver',name:'Silver',min:40,max:54,ic:'🥈',color:'var(--t-silver)',desc:'Average experience.'},
+ {key:'gold',name:'Gold',min:55,max:69,ic:'🥇',color:'var(--t-gold)',desc:'Good game, worth your time.'},
+ {key:'platinum',name:'Platinum',min:70,max:84,ic:'💎',color:'var(--t-platinum)',desc:'Great game, highly recommended.'},
+ {key:'diamond',name:'Diamond',min:85,max:94,ic:'👑',color:'var(--t-diamond)',desc:'Outstanding in every way.'},
+ {key:'legendary',name:'Legendary',min:95,max:100,ic:'⚔️',color:'var(--t-legendary)',desc:'A masterpiece. Unforgettable.'},
+];
+const UNRATED={key:'unrated',name:'Unrated',ic:'❔',color:'var(--t-unrated)',desc:'Not enough reviews yet.'};
+function tierFor(score){ if(score==null||isNaN(score))return UNRATED; return TIERS.find(t=>score>=t.min&&score<=t.max)||TIERS[0]; }
+
+/* ============================================================ API LAYER */
+const API=''; // same-origin: proxy lives at /api/* on the deployed site
+const _cache=new Map();
+// Client-side session state
+let currentGame=null;
+const LOCAL_REVIEWS=new Map(); // gameId -> [review] (optimistic; persists via /api/reviews on deploy)
+const profile={name:'DKCOMFY',avatar:'🧟',frame:'gold',bio:'Solo dev, pixel-art lifer, self-appointed zombie-tier exterminator.',country:'🇺🇸',xp:8420};
+async function api(path){
+  if(_cache.has(path)) return _cache.get(path);
+  const r=await fetch(API+path);
+  if(!r.ok){ const e=await r.json().catch(()=>({error:r.statusText})); throw new Error(e.hint||e.error||('HTTP '+r.status)); }
+  const data=await r.json(); _cache.set(path,data); return data;
+}
+async function getList(type,q){ const p=`/api/igdb?type=${type}`+(q?`&q=${encodeURIComponent(q)}`:''); return (await api(p)).games||[]; }
+async function getGame(id){ return (await api(`/api/igdb?type=detail&id=${id}`)).game; }
+async function getReviews(id){ try{return await api(`/api/reviews?gameId=${id}`);}catch{return {reviews:[],aggregate:{}};} }
+
+function showApiError(msg){
+  const n=document.getElementById('apiNote');
+  n.innerHTML=`⚠️ Couldn't reach the IGDB proxy: ${msg}<br><span style="color:var(--muted)">This screen shows real data once the project is deployed with your Twitch keys (see README).</span>`;
+  n.classList.add('show');
+}
+
+/* ============================================================ FALLBACK ART
+   Real IGDB covers are used everywhere. This only draws if a game has no
+   cover art on IGDB (rare) or an image fails to load. */
+function hashHue(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))&0xffff;return h%360;}
+function coverSVG(g,w=400,h=533){
+  const hue=hashHue(g.title||'x'),c1=`hsl(${hue},55%,20%)`,c2=`hsl(${(hue+40)%360},55%,9%)`,c3=`hsl(${hue},55%,40%)`;
+  const ini=(g.title||'?').split(/[\s:]+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#b)"/><text x="50%" y="46%" text-anchor="middle" font-family="Silkscreen,monospace" font-size="80" fill="#fff" opacity=".9">${ini}</text><text x="50%" y="57%" text-anchor="middle" font-family="Inter" font-size="14" fill="#fff" opacity=".45" letter-spacing="2">${(g.genre||'GAME').toUpperCase()}</text></svg>`;
+}
+function coverHTML(g,big){
+  if(g.cover) return `<img src="${g.cover}" alt="${g.title}" loading="lazy" onerror="this.outerHTML=window.__fallback(this.dataset.t,this.dataset.g)" data-t="${(g.title||'').replace(/"/g,'')}" data-g="${(g.genre||'').replace(/"/g,'')}">`;
+  return coverSVG(g);
+}
+window.__fallback=window.__fallback=(t,gen)=>coverSVG({title:t,genre:gen});
+
+/* ============================================================ COMPONENTS */
+function gameCard(g){
+  const t=tierFor(g.crown);
+  const badge=g.crown==null?`<span class="c">${t.ic}</span>NR`:`<span class="c">${t.ic}</span>${g.crown}`;
+  return `<div class="card" style="--tc:${t.color}" onclick="openGame(${g.id})">
+    <div class="cover">${coverHTML(g)}<div class="pill">${badge}</div></div>
+    <div class="meta"><div class="t">${g.title}</div><div class="g">${g.genre}${g.year?' · '+g.year:''}</div></div>
+  </div>`;
+}
+function skeletons(n=6){return Array.from({length:n},()=>`<div class="skel"></div>`).join('');}
+
+async function rail(elId,title,type,navTarget){
+  const host=document.getElementById(elId);
+  host.innerHTML=`<div class="section"><div class="sec-head"><h2><span class="dot"></span>${title}</h2>${navTarget?`<span class="more" onclick="go('${navTarget}')">View all →</span>`:''}</div><div class="rail">${skeletons()}</div></div>`;
+  try{
+    const games=await getList(type);
+    const railEl=host.querySelector('.rail');
+    railEl.innerHTML=games.length?games.map(gameCard).join(''):`<div class="empty">No games found right now.</div>`;
+  }catch(e){ showApiError(e.message); host.querySelector('.rail').innerHTML=`<div class="empty">Couldn't load — ${e.message}</div>`; }
+}
+
+/* ============================================================ HOME */
+async function renderHome(){
+  const host=document.getElementById('page-home');
+  host.innerHTML=`<div id="hero"></div>
+    <div id="r-trending"></div><div id="r-popular"></div>
+    <div id="r-upcoming"></div><div id="r-recent"></div>`;
+  // hero = top trending/popular game
+  (async()=>{
+    try{
+      let games=await getList('trending'); if(!games.length) games=await getList('popular');
+      const f=games[0]; if(!f)return;
+      const t=tierFor(f.crown),tc=tierFor(f.controller);
+      document.getElementById('hero').innerHTML=`
+        <div class="hero" style="--tc:${t.color}" onclick="openGame(${f.id})">
+          ${f.cover?`<img class="bg" src="${f.cover.replace('t_cover_big','t_1080p')}" alt="">`:''}
+          <div class="scrim"></div>
+          <div class="inner">
+            <span class="eyebrow">Featured · ${t.name} Tier</span>
+            <h1>${f.title}</h1><p>${f.blurb}</p>
+            <div class="scores">
+              <div class="scorebadge" style="--tc:${t.color}"><div class="medallion"><span class="ic">${t.ic}</span>${f.crown??'NR'}</div><div class="lab"><span class="k">👑 Crown</span><span class="tier">${t.name}</span></div></div>
+              <div class="scorebadge" style="--tc:${tc.color}"><div class="medallion"><span class="ic">${tc.ic}</span>${f.controller??'NR'}</div><div class="lab"><span class="k">🎮 Controller</span><span class="tier">${tc.name}</span></div></div>
+            </div>
+          </div>
+        </div>`;
+    }catch(e){showApiError(e.message);}
+  })();
+  rail('r-trending','🔥 Trending Now','trending','browse');
+  rail('r-popular','⚔️ Most Popular','popular','hof');
+  rail('r-upcoming','🚀 Upcoming Games','upcoming','browse');
+  rail('r-recent','✨ Recently Released','recent','browse');
+}
+
+/* ============================================================ GAME PAGE */
+async function renderGame(id){
+  const host=document.getElementById('page-game');
+  host.innerHTML=`<div class="back" onclick="go(lastPage)">← Back</div><div class="empty" style="margin-top:24px">Loading game…</div>`;
+  let g; try{ g=await getGame(id);}catch(e){host.innerHTML=`<div class="back" onclick="go(lastPage)">← Back</div><div class="empty" style="margin-top:24px">Couldn't load — ${e.message}</div>`;return;}
+  if(!g){host.innerHTML=`<div class="empty" style="margin-top:24px">Game not found.</div>`;return;}
+
+  currentGame=g;
+  // Overlay Rotten Gamers' own reviews (server + optimistic local); prefer RG scores when they exist.
+  const rg=await getReviews(id);
+  const reviews=[...(LOCAL_REVIEWS.get(String(id))||[]), ...rg.reviews];
+  const agg=clientAggregate(reviews);
+  const crown = agg.crown ?? g.crown;
+  const controller = agg.controller ?? g.controller;
+  const t=tierFor(crown), tc=tierFor(controller);
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+  const recLabel={yes:'RECOMMEND',no:'SKIP IT',mixed:'MIXED'};
+  const ctrlPct = controller??0;
+
+  host.innerHTML=`
+    <div class="back" onclick="go(lastPage)">← Back</div>
+    <div class="gp-hero">
+      ${g.screenshots[0]?`<img class="bg" src="${g.screenshots[0].replace('t_screenshot_big','t_1080p')}" alt="">`:(g.cover?`<img class="bg" src="${g.cover.replace('t_cover_big','t_1080p')}">`:'')}
+      <div class="scrim"></div>
+      <div class="inner"><h1>${g.title}</h1>
+        <div class="gp-tags"><span>${g.dev}</span><span>${g.released}</span>${g.genres.map(x=>`<span>${x}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="gp-body">
+      <div>
+        <div class="scorecard">
+          <div class="scorerow">
+            <div class="bigscore" style="--tc:${t.color}"><div class="who">👑 Crown Score</div><div class="num">${crown??'—'}${crown!=null?'<small>%</small>':''}</div><div class="tn">${t.ic} ${t.name}</div><div class="sub">${agg.crown!=null?agg.criticCount+' Rotten Gamers critic'+(agg.criticCount!==1?'s':''):(g.criticCount?g.criticCount+' critic sources (IGDB)':'No critic score yet')}</div></div>
+            <div class="bigscore" style="--tc:${tc.color}"><div class="who">🎮 Controller Score</div><div class="num">${controller??'—'}${controller!=null?'<small>%</small>':''}</div><div class="tn">${tc.ic} ${tc.name}</div><div class="sub">${agg.controller!=null?agg.userCount+' Rotten Gamers player'+(agg.userCount!==1?'s':''):(g.userCount?g.userCount.toLocaleString()+' player ratings (IGDB)':'No player score yet')}</div></div>
+          </div>
+          <div class="breakdown">
+            <div class="bdrow"><span class="bk">Player sentiment</span><div class="bar"><span style="width:${ctrlPct}%;background:var(--t-zombie)"></span></div><span class="bv">${controller??'—'}</span></div>
+            <div class="bdrow"><span class="bk">Total ratings</span><div class="bar"><span style="width:${Math.min(100,(g.total/500)*100)}%;background:var(--gold)"></span></div><span class="bv">${(g.total||0).toLocaleString()}</span></div>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:30px"><h2><span class="dot"></span>Reviews</h2><span class="more">${reviews.length} on Rotten Gamers</span></div>
+        ${reviews.length? reviews.map(r=>`
+          <div class="review"><div class="rh"><div class="rav">${r.type==='critic'?'👑':'🎮'}</div>
+            <div><div class="ru">${r.author} <span class="rclass">${r.type==='critic'?(r.outlet||'Critic'):'Player'}</span></div>
+              <div class="rmeta"><span class="rec ${r.recommend}">${recLabel[r.recommend]}</span>${r.hoursPlayed?` · ${r.hoursPlayed}h`:''}${r.platform?` · ${r.platform}`:''}</div></div>
+            <div class="rstars">${stars(Math.max(1,Math.round(r.score/20)))}</div></div>
+            ${r.title?`<div class="rtitle">${r.title}</div>`:''}<div class="rbody">${r.body||''}</div></div>`).join('')
+          : `<div class="empty"><b>No Rotten Gamers reviews yet.</b><br>Be the first to crown this game — write a review and earn +50 XP.</div>`}
+      </div>
+      <aside><div class="aside">
+        <div class="arow"><span class="k">Developer</span><span class="v">${g.dev}</span></div>
+        <div class="arow"><span class="k">Publisher</span><span class="v">${g.pub}</span></div>
+        <div class="arow"><span class="k">Released</span><span class="v">${g.released}</span></div>
+        <div class="arow"><span class="k">Genre</span><span class="v">${g.genres.join(', ')||'—'}</span></div>
+        <div class="arow"><span class="k">Platforms</span><span class="v">${g.platforms.join(', ')||'—'}</span></div>
+        <button class="btn" onclick="openReview()">+ Write a Review <small>(+50 XP)</small></button>
+        <button class="btn ghost" onclick="toast('Added to Wishlist','+5 XP')">♡ Add to Wishlist</button>
+      </div>
+      ${g.screenshots.length?`<div style="margin-top:20px"><div class="sec-head"><h2 style="font-size:16px"><span class="dot"></span>Screenshots</h2></div><div class="shots">${g.screenshots.slice(0,3).map(s=>`<div class="s"><img src="${s}" loading="lazy" alt=""></div>`).join('')}</div></div>`:''}
+      </aside>
+    </div>`;
+}
+
+/* ============================================================ BROWSE */
+let activeGenre='All',activeTier='All',searchTerm='',browseCache=null;
+const GENRES=['All','Role-playing (RPG)','Shooter','Adventure','Platform','Puzzle','Strategy','Simulator','Sport','Racing','Fighting','Indie','Arcade'];
+async function loadBrowsePool(){
+  if(searchTerm){ return await getList('search',searchTerm); }
+  if(!browseCache){ browseCache=await getList('popular'); }
+  return browseCache;
+}
+async function renderBrowse(){
+  const host=document.getElementById('page-browse');
+  host.innerHTML=`<div class="browse">
+    <div class="filters"><h3>Filter</h3>
+      <div class="fgroup"><div class="lbl">Genre</div>${GENRES.map(x=>`<span class="chip ${activeGenre===x?'on':''}" onclick="setGenre('${x.replace(/'/g,"\\'")}')">${x.replace(/\s*\(.*\)/,'')}</span>`).join('')}</div>
+      <div class="fgroup"><div class="lbl">Tier</div><span class="chip ${activeTier==='All'?'on':''}" onclick="setTier('All')">All</span>${TIERS.map(t=>`<span class="chip ${activeTier===t.key?'on':''}" onclick="setTier('${t.key}')">${t.ic} ${t.name}</span>`).join('')}</div>
+    </div>
+    <div><div class="grid-head"><h2>${searchTerm?`Results for “${searchTerm}”`:'Browse Games'}</h2><span class="count" id="bcount"></span></div>
+      <div class="grid" id="bgrid">${skeletons(8).replace(/skel/g,'skel" style="height:300px;flex:initial')}</div></div>
+  </div>`;
+  try{
+    let pool=await loadBrowsePool();
+    let list=pool.filter(g=>{
+      const gOK=activeGenre==='All'||g.genres.includes(activeGenre);
+      const tOK=activeTier==='All'||tierFor(g.crown).key===activeTier;
+      return gOK&&tOK;
+    });
+    document.getElementById('bcount').textContent=`${list.length} game${list.length!==1?'s':''}`;
+    document.getElementById('bgrid').innerHTML=list.length?list.map(gameCard).join(''):`<div class="empty" style="grid-column:1/-1">No games match those filters. Try widening your search — every game deserves a chance to earn its crown.</div>`;
+  }catch(e){ showApiError(e.message); document.getElementById('bgrid').innerHTML=`<div class="empty" style="grid-column:1/-1">Couldn't load — ${e.message}</div>`; }
+}
+function setGenre(g){activeGenre=g;renderBrowse();}
+function setTier(t){activeTier=t;renderBrowse();}
+let searchTimer;
+function onSearch(v){ searchTerm=v.trim(); clearTimeout(searchTimer);
+  if(currentPage!=='browse') go('browse');
+  searchTimer=setTimeout(renderBrowse,350);
+}
+
+/* ============================================================ HALLS */
+async function renderHall(target){
+  const isFame=target==='hof'; const id=isFame?'page-hof':'page-hos';
+  const host=document.getElementById(id);
+  host.innerHTML=`<div class="section" style="margin-top:30px">
+    <span class="eyebrow">${isFame?'⚔️ The best of the best':'💀 The rotten throne'}</span>
+    <h2 style="font-family:Sora;font-weight:800;font-size:32px;margin:8px 0">${isFame?'Hall of Fame':'Hall of Shame'}</h2>
+    <p style="color:var(--muted);max-width:600px">${isFame?'The games that earned their crowns — ranked by combined critic and player acclaim.':'Broken launches and crushing disappointments the community never forgave.'}</p>
+    <div class="grid" id="hgrid" style="margin-top:24px">${skeletons(8).replace(/skel/g,'skel" style="height:300px;flex:initial')}</div></div>`;
+  try{ const games=await getList(isFame?'acclaimed':'worst');
+    document.getElementById('hgrid').innerHTML=games.length?games.map(gameCard).join(''):`<div class="empty" style="grid-column:1/-1">Nothing here yet.</div>`;
+  }catch(e){ showApiError(e.message); document.getElementById('hgrid').innerHTML=`<div class="empty" style="grid-column:1/-1">Couldn't load — ${e.message}</div>`; }
+}
+
+/* ============================================================ TIERS (static) */
+function renderTiers(){
+  document.getElementById('page-tiers').innerHTML=`<div class="section" style="margin-top:30px">
+    <span class="eyebrow">The Ranking Ladder</span>
+    <h2 style="font-family:Sora;font-weight:800;font-size:32px;margin:8px 0">Not every game deserves a crown</h2>
+    <p style="color:var(--muted);max-width:600px">Every Crown Score lands a game in one of seven tiers. The higher the climb, the narrower the gate — only the top 5% earn Legendary.</p>
+    <div class="tiergrid">${TIERS.map(t=>`<div class="tcard" style="--tc:${t.color}"><div class="ti">${t.ic}</div><div class="tname">${t.name}</div><div class="trange">${t.min} – ${t.max}%</div><div class="tdesc">${t.desc}</div></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ============================================================ PROFILE (static demo identity) */
+async function renderProfile(){
+  const xpNext=12000,lvl=42,pct=Math.min(100,Math.round(profile.xp/xpNext*100));
+  const avatars=['🧟','👑','🎮','🕹️','👾','🤖','🐉','⚔️','🔥','💀','🦊','🐺','🧙','🥷','🛸','🎲','🐲','🦂'];
+  const frames=[['gold','var(--gold)'],['diamond','var(--t-diamond)'],['platinum','var(--t-platinum)'],['legendary','var(--t-legendary)'],['zombie','var(--t-zombie)']];
+  const badges=[{ic:'🥇',n:'First Review',got:1},{ic:'💯',n:'100 Reviews',got:1},{ic:'✅',n:'Verified',got:1},{ic:'🧟',n:'Zombie Hunter',got:1},{ic:'👑',n:'Crown Knight',got:1},{ic:'🎮',n:'RPG Master',got:1},{ic:'⚔️',n:'Legend Reviewer',got:0},{ic:'🏆',n:'1000 Reviews',got:0}];
+  document.getElementById('page-profile').innerHTML=`
+    <div class="profile-banner"></div>
+    <div class="profile-head"><div class="pav frame-${profile.frame}" id="pav">${profile.avatar}</div>
+      <div class="pinfo"><div class="pn"><span id="pname">${profile.name}</span> <span class="pclass">Crown Knight</span>
+        <button class="editbtn" style="margin-left:auto" onclick="document.getElementById('customizer').classList.toggle('show')">✎ Edit profile</button></div>
+        <div class="pbio" id="pbio">${profile.bio} ${profile.country}</div>
+        <div class="plinks"><a>🎮 Steam</a><a>💬 Discord</a><a>📺 Twitch</a><a>🟢 Xbox</a></div></div></div>
+
+    <div class="customizer" id="customizer">
+      <h4>Choose your avatar</h4>
+      <div class="avgrid" id="avgrid">${avatars.map(a=>`<div class="avopt ${a===profile.avatar?'on':''}" data-a="${a}">${a}</div>`).join('')}</div>
+      <h4 style="margin-top:14px">Frame</h4>
+      <div class="frameopts" id="frameopts">${frames.map(([k,c])=>`<div class="frameopt ${k===profile.frame?'on':''}" data-f="${k}" style="--fc:${c}"></div>`).join('')}</div>
+      <h4 style="margin-top:14px">Display name</h4>
+      <input type="text" id="editName" value="${profile.name}" style="width:100%;max-width:300px;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit">
+      <h4 style="margin-top:14px">Bio</h4>
+      <textarea id="editBio" style="width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;min-height:60px;resize:vertical">${profile.bio}</textarea>
+    </div>
+
+    <div class="xpwrap"><div class="xptop"><div class="lv">Level <b>${lvl}</b> · Diamond Reviewer</div><div class="nx">${profile.xp.toLocaleString()} / ${xpNext.toLocaleString()} XP to Lv ${lvl+1}</div></div><div class="xpbar"><span style="width:${pct}%"></span></div></div>
+    <div class="pstats"><div class="pstat"><div class="n">312</div><div class="l">Reviews</div></div><div class="pstat"><div class="n">5.2k</div><div class="l">Helpful Votes</div></div><div class="pstat"><div class="n">88</div><div class="l">Followers</div></div><div class="pstat"><div class="n">14</div><div class="l">Collections</div></div></div>
+
+    <div class="section" style="margin-top:8px"><div class="sec-head"><h2><span class="dot"></span>Dashboard</h2></div>
+      <div class="blades" id="blades">
+        <div class="blade" style="--b1:#3a2a5e;--b2:#1a1230"><div class="bic">🎮</div><div><div class="blab">CURRENTLY PLAYING</div><div class="bval" id="bl-playing">Loading…</div></div></div>
+        <div class="blade" style="--b1:#2a4a3a;--b2:#12241a"><div class="bic">⭐</div><div><div class="blab">FAVORITE GAME</div><div class="bval" id="bl-fav">Loading…</div></div></div>
+        <div class="blade" style="--b1:#4a3a1a;--b2:#241a08"><div class="bic">📥</div><div><div class="blab">WISHLIST</div><div class="bval">7 games</div></div></div>
+        <div class="blade" style="--b1:#1a3a4a;--b2:#082430" onclick="go('hof')"><div class="bic">🏆</div><div><div class="blab">CROWN WARS</div><div class="bval">Season 3 · Live</div></div></div>
+      </div></div>
+
+    <div class="section" style="margin-top:8px"><div class="sec-head"><h2><span class="dot"></span>Badges</h2></div>
+      <div class="badges">${badges.map(b=>`<div class="badge ${b.got?'':'locked'}"><div class="bi">${b.ic}</div><div class="bn">${b.n}</div></div>`).join('')}</div></div>`;
+
+  // avatar / frame / name / bio live editing
+  document.getElementById('avgrid').onclick=e=>{const o=e.target.closest('.avopt');if(!o)return;profile.avatar=o.dataset.a;document.getElementById('pav').textContent=profile.avatar;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===o));};
+  document.getElementById('frameopts').onclick=e=>{const o=e.target.closest('.frameopt');if(!o)return;profile.frame=o.dataset.f;document.getElementById('pav').className='pav frame-'+profile.frame;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===o));};
+  document.getElementById('editName').oninput=e=>{profile.name=e.target.value||'Player';document.getElementById('pname').textContent=profile.name;};
+  document.getElementById('editBio').oninput=e=>{profile.bio=e.target.value;document.getElementById('pbio').innerHTML=profile.bio+' '+profile.country;};
+
+  // fill dashboard blades with real IGDB games
+  try{ const pop=await getList('popular');
+    if(pop.length){
+      const playing=pop[0], fav=pop[1]||pop[0];
+      const pl=document.getElementById('bl-playing'), fv=document.getElementById('bl-fav');
+      if(pl){pl.textContent=playing.title; pl.closest('.blade').onclick=()=>openGame(playing.id);}
+      if(fv){fv.textContent=fav.title; fv.closest('.blade').onclick=()=>openGame(fav.id);}
+    }
+  }catch{ const pl=document.getElementById('bl-playing'),fv=document.getElementById('bl-fav'); if(pl)pl.textContent='—'; if(fv)fv.textContent='—'; }
+}
+
+/* ============================================================ REVIEW COMPOSER */
+function clientAggregate(reviews){
+  const c=reviews.filter(r=>r.type==='critic'),u=reviews.filter(r=>r.type==='user');
+  const avg=a=>a.length?Math.round(a.reduce((s,r)=>s+r.score,0)/a.length):null;
+  return {crown:avg(c),controller:avg(u),criticCount:c.length,userCount:u.length};
+}
+let reviewState={stars:0,type:'user',recommend:'mixed'};
+function openReview(){
+  if(!currentGame)return;
+  reviewState={stars:0,type:'user',recommend:'mixed'};
+  const m=document.createElement('div'); m.className='modal-bg'; m.id='reviewModal';
+  m.onclick=e=>{if(e.target===m)closeModal();};
+  m.innerHTML=`<div class="modal">
+    <h3>Review ${currentGame.title}</h3>
+    <div class="msub">Your rating feeds this game's Controller (player) score. Critics drive the Crown.</div>
+    <label>Your rating</label>
+    <div><span class="stars" id="starRow">${[1,2,3,4,5].map(i=>`<span class="st" data-i="${i}">★</span>`).join('')}</span><span class="stars-readout" id="starOut">Pick a rating</span></div>
+    <label>Reviewing as</label>
+    <div class="seg" id="typeSeg"><button data-v="user" class="on">🎮 Player</button><button data-v="critic">👑 Critic</button></div>
+    <div id="outletWrap" style="display:none"><label>Outlet</label><input type="text" id="rOutlet" placeholder="e.g. IGN, GameSpot, your blog"></div>
+    <label>Review title</label>
+    <input type="text" id="rTitle" placeholder="Sum it up in one line">
+    <label>Your review <span class="charcount" id="cc">0 words</span></label>
+    <textarea id="rBody" placeholder="What worked, what didn't, who it's for…" oninput="updateWords()"></textarea>
+    <div class="mrow" style="margin-top:4px"><div><label>Recommend?</label>
+      <div class="seg rec" id="recSeg"><button data-v="yes">YES</button><button data-v="mixed" class="on">MIXED</button><button data-v="no">NO</button></div></div></div>
+    <div class="mrow">
+      <div><label>Platform</label><select id="rPlat"><option>PC</option><option>Steam</option><option>Xbox</option><option>PlayStation</option><option>Nintendo</option><option>Epic</option><option>Battle.net</option><option>Roblox</option><option>Mobile</option></select></div>
+      <div><label>Hours played</label><input type="text" id="rHours" placeholder="e.g. 40"></div>
+    </div>
+    <div class="mactions"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="submitReview()">Post Review (+50 XP)</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  const sts=[...m.querySelectorAll('#starRow .st')], out=m.querySelector('#starOut');
+  const labels=['','Zombie','Rough','Decent','Great','Masterpiece'];
+  const paint=n=>{sts.forEach(s=>s.classList.toggle('on',+s.dataset.i<=n)); out.textContent=n?`${n}/5 · ${labels[n]} (${n*20}%)`:'Pick a rating';};
+  sts.forEach(s=>{s.onmouseenter=()=>paint(+s.dataset.i);s.onclick=()=>{reviewState.stars=+s.dataset.i;paint(reviewState.stars);};});
+  m.querySelector('#starRow').onmouseleave=()=>paint(reviewState.stars);
+  m.querySelector('#typeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;reviewState.type=b.dataset.v;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));m.querySelector('#outletWrap').style.display=b.dataset.v==='critic'?'block':'none';};
+  m.querySelector('#recSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;reviewState.recommend=b.dataset.v;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));};
+}
+function updateWords(){const w=document.getElementById('rBody').value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('cc').textContent=w+' words'+(w>=100?' · +25 XP':'');}
+function closeModal(){const m=document.getElementById('reviewModal');if(m)m.remove();}
+async function submitReview(){
+  if(!reviewState.stars){toast('Pick a star rating first','');return;}
+  const body=document.getElementById('rBody').value.trim();
+  const words=body.split(/\s+/).filter(Boolean).length;
+  const review={id:'local_'+Date.now(),gameId:String(currentGame.id),type:reviewState.type,
+    author:profile.name,outlet:reviewState.type==='critic'?(document.getElementById('rOutlet').value.trim()||null):null,
+    score:reviewState.stars*20,title:document.getElementById('rTitle').value.trim(),body,
+    recommend:reviewState.recommend,platform:document.getElementById('rPlat').value,
+    hoursPlayed:document.getElementById('rHours').value.trim()||null,createdAt:new Date().toISOString()};
+  const k=String(currentGame.id);
+  const arr=LOCAL_REVIEWS.get(k)||[]; arr.unshift(review); LOCAL_REVIEWS.set(k,arr);
+  // Best-effort POST — persists on the deployed site, harmlessly ignored in preview.
+  let posted=false;
+  try{const r=await fetch(API+'/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(review)});posted=r.ok;}catch{}
+  if(posted){LOCAL_REVIEWS.set(k,(LOCAL_REVIEWS.get(k)||[]).filter(x=>x!==review));_cache.delete(`/api/reviews?gameId=${currentGame.id}`);}
+  let xp=50; if(words>=100)xp+=25; if(reviewState.type==='critic')xp+=50;
+  profile.xp+=xp;
+  closeModal(); toast('Review posted!','+'+xp+' XP');
+  renderGame(currentGame.id);
+}
+function toast(msg,xp){
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=(xp?`<span class="xpamt">${xp}</span>`:'')+`<span>${msg}</span>`;
+  document.body.appendChild(t); requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),350);},2600);
+}
+
+/* ============================================================ ROUTER */
+let currentPage='home',lastPage='home';
+const RENDER={home:renderHome,browse:renderBrowse,profile:renderProfile,tiers:renderTiers,hof:()=>renderHall('hof'),hos:()=>renderHall('hos')};
+function go(page){
+  if(page!=='game')lastPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('page-'+page).classList.add('show');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
+  currentPage=page; if(RENDER[page])RENDER[page](); window.scrollTo({top:0});
+}
+function openGame(id){ lastPage=currentPage;currentPage='game';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('page-game').classList.add('show');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+  renderGame(id); window.scrollTo({top:0});
+}
+go('home');
+</script>
+</body>
+</html>
